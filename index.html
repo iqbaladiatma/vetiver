@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VETIVER ($VETI) - The Silent Anchor</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logovetiver.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Icons (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Configuration for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        soil: '#1A1F18',     // Deep Charcoal Soil (Background)
+                        earth: '#4E3B31',    // Deep Earth Brown
+                        forest: '#2F7A52',   // Vitality Green / Deep Forest
+                        gold: '#C5A059',     // Hidden Gold / Antique Bronze
+                        cream: '#F2F5F0',    // Off-white
+                        mineral: '#8F9E93',  // Mineral Gray
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 8s linear infinite',
+                        'grow-root': 'growRoot 2s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        },
+                        growRoot: {
+                            '0%': { height: '0%' },
+                            '100%': { height: '100%' },
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Aesthetics */
+        html, body {
+            background-color: #1A1F18;
+            color: #F2F5F0;
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+        
+        body {
+            position: relative;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1A1F18;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #2F7A52, #C5A059);
+            border-radius: 3px;
+        }
+
+        /* Root Texture & Ambient Glow Overlay */
+        .bg-roots-glow {
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(47, 122, 82, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(197, 160, 89, 0.05) 0%, transparent 40%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C5A059' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+        }
+
+        .text-shadow-gold {
+            text-shadow: 0 0 20px rgba(197, 160, 89, 0.4), 0 0 40px rgba(197, 160, 89, 0.1);
+        }
+        
+        /* Advanced Glassmorphism (iOS 26 Style) */
+        .glass-ios26 {
+            background: rgba(255, 255, 255, 0.02); /* Ultra low opacity base */
+            backdrop-filter: blur(24px) saturate(180%); /* Heavy blur */
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08); /* Subtle crisp border */
+            box-shadow: 
+                0 20px 40px 0 rgba(0, 0, 0, 0.4), /* Deep shadow for depth */
+                inset 0 0 0 1px rgba(255, 255, 255, 0.05), /* Inner ring */
+                inset 0 1px 20px rgba(255, 255, 255, 0.02); /* Inner glow */
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Dynamic Shimmer/Reflection Effect */
+        .glass-ios26::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(
+                115deg,
+                transparent 40%,
+                rgba(255, 255, 255, 0.03) 45%,
+                rgba(255, 255, 255, 0.07) 50%,
+                rgba(255, 255, 255, 0.03) 55%,
+                transparent 60%
+            );
+            transform: skewX(-20deg);
+            pointer-events: none;
+            animation: shimmer 10s infinite linear;
+        }
+
+        /* Button Variant */
+        .glass-button {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 
+                0 20px 40px 0 rgba(0, 0, 0, 0.4),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+                inset 0 1px 20px rgba(255, 255, 255, 0.02);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(
+                115deg,
+                transparent 40%,
+                rgba(255, 255, 255, 0.03) 45%,
+                rgba(255, 255, 255, 0.07) 50%,
+                rgba(255, 255, 255, 0.03) 55%,
+                transparent 60%
+            );
+            transform: skewX(-20deg);
+            pointer-events: none;
+            animation: shimmer 10s infinite linear;
+        }
+        .glass-button:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(197, 160, 89, 0.4);
+            box-shadow: 
+                0 10px 30px 0 rgba(0, 0, 0, 0.5),
+                inset 0 0 0 1px rgba(197, 160, 89, 0.3),
+                0 0 20px rgba(197, 160, 89, 0.2);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* Gradient Text */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #F2F5F0, #C5A059, #F2F5F0);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmer 5s linear infinite;
+        }
+
+        /* Utilities */
+        ::selection {
+            background: #2F7A52;
+            color: #F2F5F0;
+        }
+        
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 9998;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            height: 90vh;
+            max-height: 900px;
+            background: #1A1F18;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-body {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+            background: #0d100c;
+        }
+
+        .pdf-container {
+            width: 100%;
+            height: 100%;
+        }
+
+        .pdf-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #F2F5F0;
+        }
+
+        .modal-close:hover {
+            background: rgba(197, 160, 89, 0.2);
+            border-color: #C5A059;
+            transform: rotate(90deg);
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                height: 95vh;
+                border-radius: 16px;
+            }
+            
+            .modal-header {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased bg-roots-glow relative">
+
+    <!-- Background Floating Orbs -->
+    <div class="glow-orb w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-forest/20 top-[-50px] sm:top-[-100px] left-[-50px] sm:left-[-100px] animate-pulse-slow"></div>
+    <div class="glow-orb w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] bg-gold/10 bottom-[10%] right-[-100px] sm:right-[-200px] animate-pulse-slow" style="animation-delay: 2s;"></div>
+    <div class="glow-orb w-[200px] sm:w-[300px] h-[200px] sm:h-[300px] bg-earth/30 top-[40%] left-[10%] sm:left-[20%] animate-float" style="animation-delay: 1s;"></div>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-4">
+        <!-- Glass Overlay for Navbar -->
+        <div class="absolute inset-0 glass-ios26 opacity-0 transition-opacity duration-500 backdrop-blur-xl" id="navbar-glass-bg" style="border-bottom: 1px solid rgba(197,160,89,0.1);"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="flex items-center justify-between h-16">
+                
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 sm:gap-3 cursor-pointer group">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 relative overflow-hidden rounded-full glass-ios26 p-0.5 group-hover:border-gold/60 transition-all">
+                        <img src="logovetiver.png" alt="Vetiver Logo" class="w-full h-full object-cover rounded-full" onerror="this.onerror=null; this.src='https://placehold.co/100x100/1A1F18/C5A059?text=V';">
+                    </div>
+                    <span class="text-lg sm:text-xl md:text-2xl font-serif tracking-[0.15em] text-cream group-hover:text-gold transition-colors font-bold">VETIVER</span>
+                </div>
+
+                <!-- Desktop Links -->
+                <div class="hidden md:flex items-center space-x-6 lg:space-x-10">
+                    <a href="#filosofi" class="text-[10px] lg:text-xs font-semibold tracking-[0.2em] text-mineral hover:text-gold transition-colors relative group py-2">
+                        FILOSOFI <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#features" class="text-[10px] lg:text-xs font-semibold tracking-[0.2em] text-mineral hover:text-gold transition-colors relative group py-2">
+                        EKOSISTEM <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#team" class="text-[10px] lg:text-xs font-semibold tracking-[0.2em] text-mineral hover:text-gold transition-colors relative group py-2 flex items-center gap-2 whitespace-nowrap">
+                        <span class="inline-block w-4 h-4">
+                            <svg viewBox="0 0 1568 1236" xmlns="http://www.w3.org/2000/svg" fill="none" class="block">
+                                <path d="M1379.14 74.1622L411.391 795.81L220.883 645.736L446.771 603.6L0 455.227L301.8 1235.83L1379.14 74.1622Z" fill="url(#paint0_linear_23_47)"/>
+                                <path d="M1568 0L684.518 954.291H1525.86L1316.01 526.425L1328.6 829.489L1171.77 692.925L1568 0Z" fill="url(#paint1_linear_23_47)"/>
+                                <defs>
+                                    <linearGradient id="paint0_linear_23_47" x1="465.044" y1="32.6585" x2="1357.37" y2="1369.81" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#C5A059"/>
+                                        <stop offset="1" stop-color="#7C5F27"/>
+                                    </linearGradient>
+                                    <linearGradient id="paint1_linear_23_47" x1="465.044" y1="32.6585" x2="1357.37" y2="1369.81" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#C5A059"/>
+                                        <stop offset="1" stop-color="#7C5F27"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </span>
+                        DECABLUE SOCIETY <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#tokens" class="text-[10px] lg:text-xs font-semibold tracking-[0.2em] text-mineral hover:text-gold transition-colors relative group py-2">
+                        TOKENS <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#tokenomics" class="text-[10px] lg:text-xs font-semibold tracking-[0.2em] text-mineral hover:text-gold transition-colors relative group py-2">
+                        TOKENOMICS <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#roadmap" class="text-[10px] lg:text-xs font-semibold tracking-[0.2em] text-mineral hover:text-gold transition-colors relative group py-2">
+                        PETA JALAN <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </div>
+
+                <!-- Right Side Space Reserved -->
+                <div class="hidden md:block"></div>
+
+                <!-- Mobile Menu Icon -->
+                <div class="flex md:hidden">
+                    <button id="mobile-menu-btn" class="glass-button p-2.5 rounded-full text-cream hover:text-gold">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute w-[calc(100%-2rem)] left-4 mt-2 glass-ios26 rounded-2xl overflow-hidden z-50 p-2 transform transition-all origin-top">
+            <div class="flex flex-col space-y-1">
+                <a href="#filosofi" class="text-cream hover:text-gold hover:bg-white/5 px-4 py-3 rounded-xl text-sm font-medium tracking-widest text-center transition-colors">FILOSOFI</a>
+                <a href="#features" class="text-cream hover:text-gold hover:bg-white/5 px-4 py-3 rounded-xl text-sm font-medium tracking-widest text-center transition-colors">EKOSISTEM</a>
+                <a href="#team" class="text-cream hover:text-gold hover:bg-white/5 px-4 py-3 rounded-xl text-sm font-medium tracking-widest text-center transition-colors flex items-center justify-center gap-2">
+                    <span class="inline-block w-4 h-4">
+                        <svg viewBox="0 0 1568 1236" xmlns="http://www.w3.org/2000/svg" fill="none" class="block">
+                            <path d="M1379.14 74.1622L411.391 795.81L220.883 645.736L446.771 603.6L0 455.227L301.8 1235.83L1379.14 74.1622Z" fill="url(#paint0_linear_23_47)"/>
+                            <path d="M1568 0L684.518 954.291H1525.86L1316.01 526.425L1328.6 829.489L1171.77 692.925L1568 0Z" fill="url(#paint1_linear_23_47)"/>
+                            <defs>
+                                <linearGradient id="paint0_linear_23_47" x1="465.044" y1="32.6585" x2="1357.37" y2="1369.81" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#C5A059"/>
+                                    <stop offset="1" stop-color="#7C5F27"/>
+                                </linearGradient>
+                                <linearGradient id="paint1_linear_23_47" x1="465.044" y1="32.6585" x2="1357.37" y2="1369.81" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#C5A059"/>
+                                    <stop offset="1" stop-color="#7C5F27"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </span>
+                    DECABLUE SOCIETY
+                </a>
+                <a href="#tokens" class="text-cream hover:text-gold hover:bg-white/5 px-4 py-3 rounded-xl text-sm font-medium tracking-widest text-center transition-colors">TOKENS</a>
+                <a href="#tokenomics" class="text-cream hover:text-gold hover:bg-white/5 px-4 py-3 rounded-xl text-sm font-medium tracking-widest text-center transition-colors">TOKENOMICS</a>
+                <a href="#roadmap" class="text-cream hover:text-gold hover:bg-white/5 px-4 py-3 rounded-xl text-sm font-medium tracking-widest text-center transition-colors">ROADMAP</a>
+                
+            </div>
+        </div>
+    </nav>
+
+    <!-- PDF MODAL -->
+    <div id="pdf-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-gold/20 flex items-center justify-center">
+                        <i data-lucide="file-text" class="w-4 h-4 text-gold"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-cream font-bold text-base sm:text-lg">Vetiver Whitepaper</h3>
+                        <p class="text-mineral text-xs">Dokumentasi Lengkap $VETI</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="vetiver.pdf" download="Vetiver-Whitepaper.pdf" class="glass-button px-4 py-2 rounded-full text-gold text-xs font-bold uppercase tracking-wider hover:bg-gold/10 flex items-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Download</span>
+                    </a>
+                    <button id="close-modal" class="modal-close">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="pdf-container">
+                    <iframe id="pdf-iframe" src="" type="application/pdf"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center overflow-hidden pt-20 lg:pt-0">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            
+            <!-- Left Content (7 Cols) -->
+            <div class="lg:col-span-7 space-y-6 sm:space-y-10 animate-fade-in-up order-2 lg:order-1 text-center lg:text-left">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full glass-ios26 mb-4 sm:mb-6 border border-gold/20">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-gold font-bold">Live on Mainnet</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-serif font-medium leading-[1.1] text-cream px-4 sm:px-0">
+                        THE SILENT <br />
+                        <span class="text-gradient-gold italic relative inline-block">
+                            ANCHOR
+                            <svg class="absolute w-full h-2 sm:h-3 -bottom-1 left-0 text-gold/30" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="2" fill="none" /></svg>
+                        </span> OF DeFI.
+                    </h1>
+                </div>
+                
+                <div class="glass-ios26 p-5 sm:p-8 rounded-2xl sm:rounded-3xl border-l-4 border-forest relative overflow-hidden max-w-2xl mx-4 sm:mx-auto lg:mx-0">
+                    <p class="text-mineral text-base sm:text-lg md:text-xl leading-relaxed relative z-10">
+                        Kami adalah tanaman yang tampak biasa dan tidak dipedulikan, namun kami hidup untuk memberikan jutaan manfaat bagi ekosistem. <strong class="text-cream">Stabilitas di tengah badai volatilitas.</strong>
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-5 pt-4 justify-center lg:justify-start">
+                    <button class="glass-button px-8 sm:px-12 py-4 sm:py-5 bg-gold/10 text-gold font-bold tracking-[0.15em] uppercase rounded-full hover:bg-gold hover:text-soil shadow-[0_0_40px_rgba(197,160,89,0.2)] flex items-center justify-center gap-3 text-sm sm:text-base">
+                        <a href="https://pump.fun/coin/9ZoqivFJmL5rbNz4yVEY1AUuXFeqvcjZoeUchRtMpump">Beli $VETI<i data-lucide="arrow-up-right" class="w-5 h-5"></i></a>
+                    </button>
+                    <button id="whitepaper-btn" class="glass-button px-8 sm:px-12 py-4 sm:py-5 text-cream font-bold tracking-[0.15em] uppercase rounded-full hover:border-forest hover:text-forest transition-colors text-sm sm:text-base">
+                        Whitepaper
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Visual (5 Cols) -->
+            <div class="lg:col-span-5 relative h-[400px] sm:h-[500px] lg:h-[700px] flex items-center justify-center order-1 lg:order-2">
+                <!-- Glass Coin Container -->
+                <div class="glass-ios26 w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] md:w-[450px] md:h-[450px] rounded-full flex items-center justify-center p-8 sm:p-10 relative z-10 animate-float shadow-[0_0_100px_rgba(47,122,82,0.2)] border border-white/10">
+                    <div class="absolute inset-0 rounded-full bg-gradient-radial from-gold/5 to-transparent blur-2xl"></div>
+                    
+                    <!-- COIN IMAGE -->
+                    <img src="logovetiver.png" 
+                         alt="Vetiver Coin" 
+                         class="w-full h-full object-contain drop-shadow-[0_20px_60px_rgba(0,0,0,0.6)] relative z-20 transform hover:scale-105 transition-transform duration-700"
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/1A1F18/C5A059?text=V';">
+                    
+                    <!-- Orbiting Elements -->
+                    <div class="absolute w-[120%] h-[120%] border border-white/5 rounded-full animate-[spin_20s_linear_infinite]">
+                        <div class="absolute top-0 left-1/2 w-3 h-3 bg-gold rounded-full blur-[2px] shadow-[0_0_10px_#C5A059]"></div>
+                    </div>
+                    <div class="absolute w-[150%] h-[150%] border border-white/5 rounded-full animate-[spin_30s_linear_infinite_reverse]">
+                        <div class="absolute bottom-0 left-1/2 w-2 h-2 bg-forest rounded-full blur-[1px]"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
+            <i data-lucide="chevron-down" class="w-8 h-8 text-mineral"></i>
+        </div>
+    </section>
+
+    <!-- MEET OUR TEAM -->
+    <section id="team" class="relative py-16 sm:py-24 lg:py-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="mb-10 sm:mb-14 flex justify-center">
+                <div class="w-full max-w-[880px] px-4">
+                    <svg viewBox="0 0 2658 536" xmlns="http://www.w3.org/2000/svg" fill="none" class="w-full h-auto">
+                        <g clip-path="url(#clip0_23_51)">
+                        <path d="M67.404 304.755V233.197H150.904C169.684 233.197 185.948 230.39 199.697 224.778C213.446 218.885 224.009 210.045 231.387 198.259C238.764 186.473 242.453 171.881 242.453 154.482C242.453 137.084 238.597 122.632 230.884 111.126C223.506 99.6207 212.943 91.0617 199.194 85.4493C185.78 79.5562 169.684 76.6097 150.904 76.6097H62.3738V5.0512H150.904C179.073 5.0512 204.895 8.55896 228.369 15.5745C252.178 22.59 272.802 32.6924 290.24 45.8816C307.677 59.0708 321.091 74.926 330.481 93.447C340.206 111.687 345.068 132.173 345.068 154.903C345.068 177.633 340.206 198.259 330.481 216.78C321.091 235.021 307.677 250.735 290.24 263.925C272.802 277.114 252.346 287.216 228.872 294.232C205.398 301.247 179.744 304.755 151.91 304.755H67.404ZM0 304.755V5.0512H100.603V304.755H0Z" fill="url(#paint0_linear_23_51)"/>
+                        <path d="M386.103 304.755V5.0512H486.706V304.755H386.103ZM467.591 304.755V234.88H659.743V304.755H467.591ZM467.591 186.052V117.861H641.132V186.052H467.591ZM467.591 74.926V5.0512H656.725V74.926H467.591Z" fill="url(#paint1_linear_23_51)"/>
+                        <path d="M878.531 309.806C851.033 309.806 825.379 306.018 801.57 298.441C778.096 290.584 757.472 279.639 739.699 265.608C721.926 251.577 708.009 235.161 697.949 216.359C688.224 197.277 683.361 176.651 683.361 154.482C683.361 132.032 688.224 111.407 697.949 92.6051C708.009 73.8035 721.758 57.5274 739.196 43.777C756.969 30.0265 777.593 19.3629 801.067 11.7861C824.541 3.9287 850.027 0 877.525 0C905.358 0 930.845 3.64808 953.983 10.9443C977.122 18.2404 997.242 28.3428 1014.34 41.2514L947.444 97.6563C939.396 90.3602 929.503 84.6074 917.766 80.3981C906.364 76.1888 892.951 74.0841 877.525 74.0841C864.111 74.0841 851.704 75.9081 840.302 79.5562C829.236 83.2043 819.678 88.5361 811.63 95.5517C803.582 102.567 797.21 111.126 792.515 121.229C788.156 131.05 785.976 142.135 785.976 154.482C785.976 167.11 788.156 178.475 792.515 188.578C797.21 198.399 803.582 206.818 811.63 213.834C819.678 220.849 829.236 226.321 840.302 230.25C851.704 233.898 864.111 235.722 877.525 235.722C892.615 235.722 906.029 233.758 917.766 229.829C929.838 225.9 940.234 220.148 948.953 212.571L1016.36 268.976C998.584 281.884 978.631 291.987 956.498 299.283C934.366 306.298 908.376 309.806 878.531 309.806Z" fill="url(#paint2_linear_23_51)"/>
+                        <path d="M1015.72 304.755L1152.04 5.0512H1254.65L1389.46 304.755H1284.83L1184.73 50.091H1220.95L1118.34 304.755H1015.72ZM1104.25 254.243V188.578H1304.45V254.243H1104.25Z" fill="url(#paint3_linear_23_51)"/>
+                        <path d="M1499.66 304.755V244.141H1565.55C1578.29 244.141 1588.52 241.335 1596.23 235.722C1603.95 229.829 1607.8 221.831 1607.8 211.729C1607.8 204.994 1605.96 199.241 1602.27 194.471C1598.92 189.42 1594.05 185.631 1587.68 183.106C1581.65 180.58 1574.27 179.317 1565.55 179.317H1499.66V121.229H1561.02C1571.75 121.229 1580.64 118.984 1587.68 114.494C1594.73 110.004 1598.25 102.988 1598.25 93.447C1598.25 83.9059 1594.73 76.8903 1587.68 72.4004C1580.64 67.9104 1571.75 65.6655 1561.02 65.6655H1499.66V5.0512H1589.19C1610.99 5.0512 1629.94 8.55896 1646.03 15.5745C1662.46 22.3094 1675.21 31.7102 1684.26 43.777C1693.32 55.5631 1697.84 69.1732 1697.84 84.6074C1697.84 105.935 1688.79 123.333 1670.68 136.803C1652.57 150.273 1626.08 157.99 1591.2 159.954L1590.2 130.91C1628.09 132.874 1657.1 141.574 1677.22 157.008C1697.34 172.442 1707.4 192.226 1707.4 216.359C1707.4 233.758 1702.2 249.192 1691.81 262.662C1681.41 275.851 1666.82 286.234 1648.05 293.811C1629.6 301.107 1607.97 304.755 1583.16 304.755H1499.66ZM1418.17 304.755V5.0512H1516.76V304.755H1418.17Z" fill="url(#paint4_linear_23_51)"/>
+                        <path d="M1749.74 304.755V5.0512H1850.35V304.755H1749.74ZM1831.74 304.755V233.197H1999.24V304.755H1831.74Z" fill="url(#paint5_linear_23_51)"/>
+                        <path d="M2175.72 309.806C2144.2 309.806 2116.7 304.474 2093.23 293.811C2069.75 282.867 2051.48 267.853 2038.4 248.771C2025.32 229.689 2018.78 207.8 2018.78 183.106V5.0512H2119.39V190.682C2119.39 200.223 2121.9 208.362 2126.93 215.096C2131.96 221.831 2138.67 227.023 2147.05 230.671C2155.77 234.038 2165.33 235.722 2175.72 235.722C2186.45 235.722 2195.84 234.038 2203.89 230.671C2212.28 227.023 2218.81 221.972 2223.51 215.517C2228.2 208.782 2230.55 200.644 2230.55 191.103V5.0512H2331.66V183.527C2331.66 208.221 2325.12 230.11 2312.04 249.192C2299.3 267.994 2281.19 282.867 2257.71 293.811C2234.58 304.474 2207.25 309.806 2175.72 309.806Z" fill="url(#paint6_linear_23_51)"/>
+                        <path d="M2384.41 304.755V5.0512H2485.01V304.755H2384.41ZM2465.9 304.755V234.88H2658.05V304.755H2465.9ZM2465.9 186.052V117.861H2639.44V186.052H2465.9ZM2465.9 74.926V5.0512H2655.03V74.926H2465.9Z" fill="url(#paint7_linear_23_51)"/>
+                        <path d="M797.313 538.723C781.31 538.723 767.509 535.722 755.907 529.721C744.305 523.521 734.104 514.919 725.303 503.918L740.605 488.916C747.606 498.717 755.707 506.018 764.908 510.819C774.31 515.619 785.411 518.02 798.213 518.02C811.415 518.02 822.116 515.019 830.317 509.019C838.518 503.018 842.619 494.717 842.619 484.115C842.619 475.914 840.719 469.213 836.918 464.012C833.118 458.612 828.117 454.311 821.916 451.111C815.915 447.71 809.214 444.71 801.813 442.11C794.412 439.509 787.011 436.809 779.61 434.008C772.409 431.008 765.708 427.307 759.508 422.907C753.307 418.506 748.306 412.906 744.506 406.105C740.905 399.304 739.105 390.603 739.105 380.001C739.105 368.8 741.805 359.198 747.206 351.197C752.607 343.196 760.008 337.095 769.409 332.895C778.81 328.494 789.512 326.294 801.513 326.294C814.915 326.294 826.817 328.894 837.218 334.095C847.819 339.296 856.621 346.297 863.622 355.098L848.62 370.1C842.219 362.499 835.218 356.698 827.617 352.697C820.016 348.697 811.115 346.697 800.913 346.697C788.912 346.697 779.31 349.497 772.109 355.098C764.908 360.698 761.308 368.5 761.308 378.501C761.308 386.302 763.108 392.603 766.709 397.403C770.509 402.204 775.51 406.205 781.711 409.405C787.911 412.606 794.612 415.506 801.813 418.106C809.214 420.507 816.615 423.207 824.016 426.207C831.417 429.208 838.118 433.008 844.119 437.609C850.32 442.21 855.321 448.11 859.121 455.311C862.922 462.312 864.822 471.313 864.822 482.315C864.822 500.117 858.721 514.019 846.519 524.021C834.518 533.822 818.115 538.723 797.313 538.723ZM999.16 538.723C984.558 538.723 970.956 536.022 958.355 530.621C945.953 525.021 935.052 517.42 925.65 507.818C916.249 498.017 908.848 486.716 903.447 473.914C898.247 460.912 895.646 447.01 895.646 432.208C895.646 417.206 898.247 403.304 903.447 390.503C908.648 377.701 915.949 366.499 925.35 356.898C934.752 347.297 945.653 339.796 958.055 334.395C970.456 328.994 983.958 326.294 998.56 326.294C1013.16 326.294 1026.66 328.994 1039.07 334.395C1051.67 339.796 1062.67 347.297 1072.07 356.898C1081.47 366.499 1088.77 377.801 1093.97 390.803C1099.17 403.604 1101.77 417.506 1101.77 432.508C1101.77 447.31 1099.17 461.212 1093.97 474.214C1088.77 487.016 1081.47 498.217 1072.07 507.818C1062.87 517.42 1052.07 525.021 1039.67 530.621C1027.26 536.022 1013.76 538.723 999.16 538.723ZM998.56 517.42C1014.16 517.42 1027.96 513.719 1039.97 506.318C1052.17 498.917 1061.67 488.816 1068.47 476.014C1075.47 463.212 1078.97 448.61 1078.97 432.208C1078.97 420.007 1076.97 408.805 1072.97 398.604C1068.97 388.202 1063.37 379.201 1056.17 371.6C1048.97 363.799 1040.47 357.798 1030.66 353.598C1021.06 349.397 1010.36 347.297 998.56 347.297C983.158 347.297 969.356 350.997 957.155 358.398C945.153 365.599 935.652 375.601 928.651 388.402C921.85 401.204 918.449 415.806 918.449 432.208C918.449 444.41 920.45 455.711 924.45 466.113C928.451 476.514 934.051 485.615 941.252 493.416C948.453 501.017 956.955 506.918 966.756 511.119C976.557 515.319 987.159 517.42 998.56 517.42ZM1239.15 538.723C1224.35 538.723 1210.54 536.022 1197.74 530.621C1185.14 525.221 1174.14 517.62 1164.74 507.818C1155.34 498.017 1148.04 486.716 1142.84 473.914C1137.83 460.912 1135.33 447.01 1135.33 432.208C1135.33 417.406 1137.83 403.604 1142.84 390.803C1148.04 377.801 1155.24 366.499 1164.44 356.898C1173.84 347.297 1184.84 339.796 1197.44 334.395C1210.04 328.994 1223.65 326.294 1238.25 326.294C1254.05 326.294 1268.15 329.094 1280.55 334.695C1293.16 340.296 1304.16 347.997 1313.56 357.798L1298.56 372.8C1291.36 364.799 1282.65 358.598 1272.45 354.198C1262.25 349.597 1250.85 347.297 1238.25 347.297C1226.65 347.297 1215.95 349.397 1206.14 353.598C1196.54 357.798 1188.04 363.799 1180.64 371.6C1173.44 379.201 1167.84 388.202 1163.84 398.604C1160.04 408.805 1158.14 420.007 1158.14 432.208C1158.14 444.41 1160.14 455.711 1164.14 466.113C1168.14 476.514 1173.74 485.615 1180.94 493.416C1188.14 501.017 1196.64 506.918 1206.44 511.119C1216.25 515.319 1226.95 517.42 1238.55 517.42C1251.75 517.42 1263.45 515.119 1273.65 510.519C1284.05 505.918 1292.86 499.617 1300.06 491.616L1315.06 506.918C1305.86 516.72 1294.86 524.521 1282.05 530.321C1269.25 535.922 1254.95 538.723 1239.15 538.723ZM1353.57 535.722V329.294H1375.47V535.722H1353.57ZM1428.29 535.722V329.294H1450.19V535.722H1428.29ZM1442.69 535.722V515.619H1564.21V535.722H1442.69ZM1442.69 439.709V420.207H1554.61V439.709H1442.69ZM1442.69 349.397V329.294H1562.41V349.397H1442.69ZM1653.78 535.722V334.995H1675.99V535.722H1653.78ZM1581.17 349.397V329.294H1748.6V349.397H1581.17ZM1836.82 450.511L1754.91 329.294H1780.72L1848.83 431.008H1838.02L1906.73 329.294H1931.64L1849.13 450.511H1836.82ZM1832.32 535.722V434.608H1854.53V535.722H1832.32Z" fill="url(#paint8_linear_23_51)"/>
+                        </g>
+                        <defs>
+                        <linearGradient id="paint0_linear_23_51" x1="788.336" y1="8.18709" x2="835.687" y2="488.002" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#C5A059"/>
+                        <stop offset="1" stop-color="#7C5F27"/>
+                        </linearGradient>
+                        <linearGradient id="paint1_linear_23_51" x1="788.336" y1="8.18709" x2="835.687" y2="488.002" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#C5A059"/>
+                        <stop offset="1" stop-color="#7C5F27"/>
+                        </linearGradient>
+                        <linearGradient id="paint2_linear_23_51" x1="788.336" y1="8.18709" x2="835.687" y2="488.002" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#C5A059"/>
+                        <stop offset="1" stop-color="#7C5F27"/>
+                        </linearGradient>
+                        <linearGradient id="paint3_linear_23_51" x1="788.336" y1="8.18709" x2="835.687" y2="488.002" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#C5A059"/>
+                        <stop offset="1" stop-color="#7C5F27"/>
+                        </linearGradient>
+                        <linearGradient id="paint4_linear_23_51" x1="788.336" y1="8.18709" x2="835.687" y2="488.002" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#C5A059"/>
+                        <stop offset="1" stop-color="#7C5F27"/>
+                        </linearGradient>
+                        <linearGradient id="paint5_linear_23_51" x1="788.336" y1="8.18709" x2="835.687" y2="488.002" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#C5A059"/>
+                        <stop offset="1" stop-color="#7C5F27"/>
+                        </linearGradient>
+                        <linearGradient id="paint6_linear_23_51" x1="788.336" y1="8.18709" x2="835.687" y2="488.002" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#C5A059"/>
+                        <stop offset="1" stop-color="#7C5F27"/>
+                        </linearGradient>
+                        <linearGradient id="paint7_linear_23_51" x1="788.336" y1="8.18709" x2="835.687" y2="488.002" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#C5A059"/>
+                        <stop offset="1" stop-color="#7C5F27"/>
+                        </linearGradient>
+                        <linearGradient id="paint8_linear_23_51" x1="1078.4" y1="245.711" x2="1222.57" y2="799.3" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#C5A059"/>
+                        <stop offset="1" stop-color="#7C5F27"/>
+                        </linearGradient>
+                        <clipPath id="clip0_23_51">
+                        <rect width="2658" height="536" fill="white"/>
+                        </clipPath>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <!-- Member 1 -->
+                <div class="glass-ios26 p-6 rounded-2xl flex flex-col items-center text-center">
+                    <img src="/iqbal.png" onerror="this.onerror=null; this.src='https://placehold.co/240x240/1A1F18/C5A059?text=1';" alt="Member 1" class="w-28 h-28 rounded-full object-cover mb-4 border border-white/10" />
+                    <h3 class="text-cream font-semibold">Iqbal Muhammad Adiatma</h3>
+                    <p class="text-mineral text-sm mb-4">Founder</p>
+                    <div class="flex gap-3">
+                        <a href="https://www.linkedin.com/in/iqbaladiatma/" class="w-9 h-9 rounded-full glass-button flex items-center justify-center" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-4 h-4 text-gold"></i></a>
+                        <a href="https://www.instagram.com/iq_html" class="w-9 h-9 rounded-full glass-button flex items-center justify-center" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4 text-gold"></i></a>
+                        <a href="https://github.com/iqbaladiatma" class="w-9 h-9 rounded-full glass-button flex items-center justify-center" aria-label="GitHub"><i data-lucide="github" class="w-4 h-4 text-gold"></i></a>
+                    </div>
+                    <a href="decablue.html" class="mt-4 glass-button px-4 py-2 rounded-full text-gold text-xs font-bold uppercase tracking-widest">Kenal Lebih Jauh</a>
+                </div>
+                <!-- Member 2 -->
+                <div class="glass-ios26 p-6 rounded-2xl flex flex-col items-center text-center">
+                    <img src="/rakhan.png" onerror="this.onerror=null; this.src='https://placehold.co/240x240/1A1F18/C5A059?text=2';" alt="Member 2" class="w-28 h-28 rounded-full object-cover mb-4 border border-white/10" />
+                    <h3 class="text-cream font-semibold">Rakhn.</h3>
+                    <p class="text-mineral text-sm mb-4">Co-Founder</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 rounded-full glass-button flex items-center justify-center" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-4 h-4 text-gold"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full glass-button flex items-center justify-center" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4 text-gold"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full glass-button flex items-center justify-center" aria-label="GitHub"><i data-lucide="github" class="w-4 h-4 text-gold"></i></a>
+                    </div>
+                    <a href="decablue.html" class="mt-4 glass-button px-4 py-2 rounded-full text-gold text-xs font-bold uppercase tracking-widest">Kenal Lebih Jauh</a>
+                </div>
+                <!-- Member 3 -->
+                <div class="glass-ios26 p-6 rounded-2xl flex flex-col items-center text-center">
+                    <img src="affan.jpg" onerror="this.onerror=null; this.src='https://placehold.co/240x240/1A1F18/C5A059?text=3';" alt="Member 3" class="w-28 h-28 rounded-full object-cover mb-4 border border-white/10" />
+                    <h3 class="text-cream font-semibold">Nagara</h3>
+                    <p class="text-mineral text-sm mb-4">Co-Founder</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 rounded-full glass-button flex items-center justify-center" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-4 h-4 text-gold"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full glass-button flex items-center justify-center" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4 text-gold"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full glass-button flex items-center justify-center" aria-label="GitHub"><i data-lucide="github" class="w-4 h-4 text-gold"></i></a>
+                    </div>
+                    <a href="decablue.html" class="mt-4 glass-button px-4 py-2 rounded-full text-gold text-xs font-bold uppercase tracking-widest">Kenal Lebih Jauh</a>
+                </div>
+                <!-- Member 4 -->
+                <div class="glass-ios26 p-6 rounded-2xl flex flex-col items-center text-center">
+                    <img src="zaki.jpg" onerror="this.onerror=null; this.src='https://placehold.co/240x240/1A1F18/C5A059?text=4';" alt="Member 4" class="w-28 h-28 rounded-full object-cover mb-4 border border-white/10" />
+                    <h3 class="text-cream font-semibold">Jexki</h3>
+                    <p class="text-mineral text-sm mb-4">Management</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 rounded-full glass-button flex items-center justify-center" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-4 h-4 text-gold"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full glass-button flex items-center justify-center" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4 text-gold"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full glass-button flex items-center justify-center" aria-label="GitHub"><i data-lucide="github" class="w-4 h-4 text-gold"></i></a>
+                    </div>
+                    <a href="decablue.html" class="mt-4 glass-button px-4 py-2 rounded-full text-gold text-xs font-bold uppercase tracking-widest">Kenal Lebih Jauh</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR TOKENS -->
+    <section id="tokens" class="relative py-8 sm:py-12 lg:py-16 bg-[#151913]/40 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-8 sm:mb-12">
+                <h3 class="text-2xl sm:text-3xl md:text-4xl font-serif text-cream">Token Kami</h3>
+                <p class="text-mineral text-sm">Dibangun di atas ekosistem yang berbeda dengan utilitas yang saling melengkapi.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- VetiverSol -->
+                <div class="glass-ios26 p-6 rounded-2xl flex items-center gap-5">
+                    <img src="logovetiversol.png" alt="VetiverSol" class="w-16 h-16 rounded-xl object-contain bg-black/20 p-2" onerror="this.onerror=null; this.src='https://placehold.co/128x128/1A1F18/C5A059?text=VS';" />
+                    <div class="flex-1">
+                        <h4 class="text-cream font-semibold text-lg">VetiverSol</h4>
+                        <p class="text-mineral text-sm">Token di atas rantai Solana. Fokus pada kecepatan, biaya rendah, dan integrasi DeFi.</p>
+                    </div>
+                    <a href="vetiversol.html" class="glass-button px-4 py-2 rounded-full text-gold text-xs font-bold uppercase tracking-widest">Detail</a>
+                </div>
+                <!-- TokenVetiver -->
+                <div class="glass-ios26 p-6 rounded-2xl flex items-center gap-5">
+                    <img src="logotokenvetiver.png" alt="TokenVetiver" class="w-16 h-16 rounded-xl object-contain bg-black/20 p-2" onerror="this.onerror=null; this.src='https://placehold.co/128x128/1A1F18/C5A059?text=TV';" />
+                    <div class="flex-1">
+                        <h4 class="text-cream font-semibold text-lg">TokenVetiver</h4>
+                        <p class="text-mineral text-sm">Token di atas koin Vetiver. Digunakan untuk utilitas inti dan governance.</p>
+                    </div>
+                    <a href="tokenvetiver.html" class="glass-button px-4 py-2 rounded-full text-gold text-xs font-bold uppercase tracking-widest">Detail</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY SECTION -->
+    <section id="filosofi" class="relative py-16 sm:py-24 lg:py-32 bg-[#151913]/40 overflow-hidden"></section>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="mb-12 sm:mb-16 lg:mb-20 text-center">
+                <h2 class="text-3xl sm:text-4xl md:text-6xl font-serif text-cream tracking-wider mb-3 sm:mb-4 px-4">FILOSOFI KAMI</h2>
+                <p class="text-gold text-xs sm:text-sm font-bold tracking-[0.3em] sm:tracking-[0.4em] uppercase">Unseen Strength. Infinite Benefit.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10">
+                <!-- Main Story Panel -->
+                <div class="lg:col-span-12 glass-ios26 p-6 sm:p-8 md:p-14 rounded-2xl sm:rounded-[2rem] border border-white/5 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-[400px] h-[400px] bg-forest/10 rounded-full blur-[100px] -mr-20 -mt-20 pointer-events-none"></div>
+                    
+                    <div class="flex flex-col md:flex-row gap-6 sm:gap-8 lg:gap-12 items-center">
+                        <div class="flex-shrink-0 glass-ios26 w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full flex items-center justify-center border border-gold/30 shadow-[0_0_30px_rgba(197,160,89,0.2)]">
+                            <i data-lucide="sprout" class="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 text-gold"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-serif text-cream mb-4 sm:mb-6">The Soul: Lebih dari Sekadar Hype</h3>
+                            <p class="text-mineral text-sm sm:text-base lg:text-lg leading-relaxed">
+                                Di permukaan, kami tampak seperti rumput biasa. Namun di bawah tanah, akar Vetiver tumbuh vertikal menembus tanah keras, menahan erosi, dan memurnikan air. <br><br>
+                                <span class="text-gold font-medium">Dalam Kripto:</span> Kami adalah anti-erosi nilai aset Anda. Ketika pasar longsor (crash), utilitas kami menahan fundamental agar tetap kokoh.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 Pilar Kartu -->
+                <div class="lg:col-span-4 glass-ios26 p-6 sm:p-8 rounded-2xl sm:rounded-3xl hover:border-gold/30 transition-colors group">
+                    <i data-lucide="shield-check" class="w-8 h-8 sm:w-10 sm:h-10 text-forest mb-4 sm:mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h4 class="text-lg sm:text-xl font-serif text-cream mb-2 sm:mb-3">Anti-Erosion</h4>
+                    <p class="text-mineral text-xs sm:text-sm leading-relaxed">Penyeimbang portofolio. Utilitas $VETI dirancang untuk menjaga nilai saat volatilitas ekstrem terjadi.</p>
+                </div>
+                <div class="lg:col-span-4 glass-ios26 p-6 sm:p-8 rounded-2xl sm:rounded-3xl hover:border-gold/30 transition-colors group">
+                    <i data-lucide="droplets" class="w-8 h-8 sm:w-10 sm:h-10 text-blue-400 mb-4 sm:mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h4 class="text-lg sm:text-xl font-serif text-cream mb-2 sm:mb-3">The Purifier</h4>
+                    <p class="text-mineral text-xs sm:text-sm leading-relaxed">Kami menyaring "racun" dalam ekosistem. Transparansi total dan audit keamanan berlapis.</p>
+                </div>
+                <div class="lg:col-span-4 glass-ios26 p-6 sm:p-8 rounded-2xl sm:rounded-3xl hover:border-gold/30 transition-colors group">
+                    <i data-lucide="anchor" class="w-8 h-8 sm:w-10 sm:h-10 text-gold mb-4 sm:mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h4 class="text-lg sm:text-xl font-serif text-cream mb-2 sm:mb-3">Deep Roots</h4>
+                    <p class="text-mineral text-xs sm:text-sm leading-relaxed">Likuiditas dalam yang dikunci untuk jangka panjang. Bukan skema cepat kaya, tapi kekayaan yang tumbuh.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: EKOSISTEM & FITUR -->
+    <section id="features" class="relative py-16 sm:py-24 lg:py-32 overflow-hidden"></section>
+        <div class="absolute right-0 top-1/4 w-[500px] h-[500px] bg-gold/5 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 sm:mb-16 gap-6">
+                <div>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif text-cream mb-3 sm:mb-4">EKOSISTEM VETIVER</h2>
+                    <p class="text-mineral text-sm sm:text-base max-w-xl">Infrastruktur yang kami bangun di bawah permukaan untuk menopang pertumbuhan.</p>
+                </div>
+                <button class="glass-button px-4 sm:px-6 py-2 sm:py-3 rounded-full text-[10px] sm:text-xs font-bold text-gold uppercase tracking-widest border border-gold/20 hover:bg-gold/10 whitespace-nowrap">
+                    Lihat Dokumentasi Teknis
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Feature 1 -->
+                <div class="glass-ios26 rounded-2xl sm:rounded-[2rem] overflow-hidden group h-full flex flex-col">
+                    <div class="h-40 sm:h-48 bg-gradient-to-b from-forest/20 to-transparent relative flex items-center justify-center group-hover:from-forest/30 transition-colors">
+                        <i data-lucide="layers" class="w-12 h-12 sm:w-16 sm:h-16 text-forest opacity-80 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-5 sm:p-8 flex-grow">
+                        <h3 class="text-xl sm:text-2xl font-serif text-cream mb-3 sm:mb-4">Soil Treasury</h3>
+                        <p class="text-mineral text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6">
+                            Dana komunitas yang dikelola oleh DAO. Digunakan untuk investasi balik ke proyek-proyek hijau dan *buyback* token saat pasar merah untuk menjaga stabilitas harga.
+                        </p>
+                        <a href="#" class="text-forest text-[10px] sm:text-xs font-bold uppercase tracking-widest flex items-center gap-2 hover:text-gold transition-colors">
+                            Pelajari Mekanisme <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-ios26 rounded-2xl sm:rounded-[2rem] overflow-hidden group h-full flex flex-col border border-gold/20 transform md:-translate-y-4">
+                    <div class="h-40 sm:h-48 bg-gradient-to-b from-gold/20 to-transparent relative flex items-center justify-center group-hover:from-gold/30 transition-colors">
+                        <i data-lucide="lock" class="w-12 h-12 sm:w-16 sm:h-16 text-gold opacity-80 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-5 sm:p-8 flex-grow">
+                        <h3 class="text-xl sm:text-2xl font-serif text-cream mb-3 sm:mb-4">Deep Root Staking</h3>
+                        <p class="text-mineral text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6">
+                            Sistem staking unik dimana APY meningkat seiring kedalaman (durasi) penguncian. Semakin lama Anda mengakar, semakin besar nutrisi (rewards) yang Anda dapatkan.
+                        </p>
+                        <a href="#" class="text-gold text-[10px] sm:text-xs font-bold uppercase tracking-widest flex items-center gap-2 hover:text-cream transition-colors">
+                            Mulai Staking <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-ios26 rounded-2xl sm:rounded-[2rem] overflow-hidden group h-full flex flex-col">
+                    <div class="h-40 sm:h-48 bg-gradient-to-b from-blue-900/20 to-transparent relative flex items-center justify-center group-hover:from-blue-900/30 transition-colors">
+                        <i data-lucide="vote" class="w-12 h-12 sm:w-16 sm:h-16 text-blue-400 opacity-80 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-5 sm:p-8 flex-grow">
+                        <h3 class="text-xl sm:text-2xl font-serif text-cream mb-3 sm:mb-4">Governance</h3>
+                        <p class="text-mineral text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6">
+                            Pemegang $VETI memiliki hak suara penuh. Menentukan arah pengembangan proyek, pembakaran token, dan alokasi dana perbendaharaan.
+                        </p>
+                        <a href="#" class="text-blue-400 text-[10px] sm:text-xs font-bold uppercase tracking-widest flex items-center gap-2 hover:text-gold transition-colors">
+                            Masuk Forum <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: TOKENOMICS -->
+    <section id="tokenomics" class="relative py-16 sm:py-24 lg:py-32 bg-[#121510] overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 sm:mb-16 lg:mb-20">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif text-gold mb-3 sm:mb-4">TOKENOMICS</h2>
+                <p class="text-mineral text-sm sm:text-base">Total Supply: <span class="text-cream font-mono font-bold text-lg sm:text-xl">1,000,000,000 $VETI</span></p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-16 items-center">
+                <!-- Visual Chart (CSS Only) -->
+                <div class="relative h-[300px] sm:h-[400px] flex items-center justify-center">
+                    <div class="absolute inset-0 bg-forest/5 blur-[100px] rounded-full"></div>
+                    <!-- Outer Ring -->
+                    <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full border-[15px] sm:border-[20px] border-soil relative shadow-[0_0_50px_rgba(0,0,0,0.5)] flex items-center justify-center glass-ios26">
+                        <!-- Segments represented by colored borders/shadows conceptually -->
+                        <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90 transform scale-110">
+                            <circle cx="50" cy="50" r="40" fill="transparent" stroke="#2F7A52" stroke-width="8" stroke-dasharray="75 250" /> <!-- 30% Ecosystem Growth -->
+                            <circle cx="50" cy="50" r="40" fill="transparent" stroke="#0B3B46" stroke-width="8" stroke-dasharray="62.5 250" stroke-dashoffset="-75" /> <!-- 25% Validator Rewards -->
+                            <circle cx="50" cy="50" r="40" fill="transparent" stroke="#C5A059" stroke-width="8" stroke-dasharray="50 250" stroke-dashoffset="-137.5" /> <!-- 20% Core Team -->
+                            <circle cx="50" cy="50" r="40" fill="transparent" stroke="#4E3B31" stroke-width="8" stroke-dasharray="37.5 250" stroke-dashoffset="-187.5" /> <!-- 15% Public Seed Sale -->
+                            <circle cx="50" cy="50" r="40" fill="transparent" stroke="#8F9E93" stroke-width="8" stroke-dasharray="25 250" stroke-dashoffset="-225" /> <!-- 10% Emergency Reserve -->
+                        </svg>
+                        <!-- Center Text -->
+                        <div class="absolute text-center">
+                            <span class="text-2xl sm:text-3xl font-bold text-cream font-serif">VETI</span>
+                            <div class="text-[9px] sm:text-[10px] text-gold tracking-widest uppercase mt-1">Distribution</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legend / Details -->
+                <div class="space-y-4 sm:space-y-6">
+                    <!-- Item 1 -->
+                    <div class="glass-ios26 p-3 sm:p-4 rounded-xl flex items-center justify-between border-l-4 border-forest hover:bg-white/5 transition-colors gap-3">
+                        <div>
+                            <h4 class="text-cream font-bold text-sm sm:text-base">Ecosystem Growth</h4>
+                            <p class="text-mineral text-[10px] sm:text-xs">Pengembangan ekosistem, kemitraan, dan dApps.</p>
+                        </div>
+                        <span class="text-lg sm:text-xl font-mono font-bold text-forest flex-shrink-0">30%</span>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="glass-ios26 p-3 sm:p-4 rounded-xl flex items-center justify-between border-l-4 border-blue-900 hover:bg-white/5 transition-colors gap-3">
+                        <div>
+                            <h4 class="text-cream font-bold text-sm sm:text-base">Validator Rewards</h4>
+                            <p class="text-mineral text-[10px] sm:text-xs">Insentif validasi dan keamanan jaringan.</p>
+                        </div>
+                        <span class="text-lg sm:text-xl font-mono font-bold text-blue-300 flex-shrink-0">25%</span>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="glass-ios26 p-3 sm:p-4 rounded-xl flex items-center justify-between border-l-4 border-gold hover:bg-white/5 transition-colors gap-3">
+                        <div>
+                            <h4 class="text-cream font-bold text-sm sm:text-base">Core Team</h4>
+                            <p class="text-mineral text-[10px] sm:text-xs">Alokasi tim inti dan vesting jangka panjang.</p>
+                        </div>
+                        <span class="text-lg sm:text-xl font-mono font-bold text-gold flex-shrink-0">20%</span>
+                    </div>
+                    <!-- Item 4 -->
+                    <div class="glass-ios26 p-3 sm:p-4 rounded-xl flex items-center justify-between border-l-4 border-earth hover:bg-white/5 transition-colors gap-3">
+                        <div>
+                            <h4 class="text-cream font-bold text-sm sm:text-base">Public Seed Sale</h4>
+                            <p class="text-mineral text-[10px] sm:text-xs">Distribusi publik awal.</p>
+                        </div>
+                        <span class="text-lg sm:text-xl font-mono font-bold text-earth flex-shrink-0">15%</span>
+                    </div>
+                    <!-- Item 5 -->
+                    <div class="glass-ios26 p-4 rounded-xl flex items-center justify-between border-l-4 border-mineral hover:bg-white/5 transition-colors">
+                        <div>
+                            <h4 class="text-cream font-bold">Emergency Reserve</h4>
+                            <p class="text-mineral text-xs">Cadangan darurat untuk stabilitas.</p>
+                        </div>
+                        <span class="text-xl font-mono font-bold text-mineral">10%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: ROADMAP (Vertical Timeline) -->
+    <section id="roadmap" class="relative py-16 sm:py-24 lg:py-32 overflow-hidden">
+        <!-- Root Background Overlay -->
+        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-[2px] h-full bg-gradient-to-b from-transparent via-gold/30 to-transparent hidden md:block"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif text-center text-cream mb-12 sm:mb-16 lg:mb-24">PETA JALAN PERTUMBUHAN</h2>
+
+            <!-- Phase 1 -->
+            <div class="relative grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-12 mb-12 sm:mb-24 group">
+                <div class="md:text-right self-center order-2 md:order-1">
+                    <span class="text-gold text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-2 block">Fase 01</span>
+                    <h3 class="text-xl sm:text-2xl font-serif text-cream mb-3 sm:mb-4">SEEDING (Penyemaian)</h3>
+                    <p class="text-mineral text-xs sm:text-sm leading-relaxed">Peluncuran website, audit smart contract, pembentukan komunitas inti, dan peluncuran token (TGE) di DEX.</p>
+                </div>
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-soil border-2 border-gold rounded-full z-20 flex items-center justify-center top-0 md:top-auto shadow-[0_0_20px_#C5A059] hidden md:flex">
+                    <div class="w-2 h-2 bg-gold rounded-full"></div>
+                </div>
+                <div class="order-1 md:order-2 self-center">
+                    <div class="glass-ios26 p-4 sm:p-6 rounded-xl border border-gold/20">
+                        <ul class="space-y-2 text-xs sm:text-sm text-mineral">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-gold flex-shrink-0"></i> Smart Contract Audit</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-gold flex-shrink-0"></i> Website Launch</li>
+                            <li class="flex items-center gap-2"><i data-lucide="circle" class="w-4 h-4 text-mineral flex-shrink-0"></i> Community Building</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="relative grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-12 mb-12 sm:mb-24 group">
+                <div class="self-center order-1 md:order-1">
+                    <div class="glass-ios26 p-4 sm:p-6 rounded-xl border border-forest/20">
+                        <ul class="space-y-2 text-xs sm:text-sm text-mineral">
+                            <li class="flex items-center gap-2"><i data-lucide="circle" class="w-4 h-4 text-forest flex-shrink-0"></i> CEX Listing</li>
+                            <li class="flex items-center gap-2"><i data-lucide="circle" class="w-4 h-4 text-forest flex-shrink-0"></i> Staking dApp Live</li>
+                            <li class="flex items-center gap-2"><i data-lucide="circle" class="w-4 h-4 text-forest flex-shrink-0"></i> CoinGecko/CMC Listing</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-soil border-2 border-forest rounded-full z-20 flex items-center justify-center top-0 md:top-auto hidden md:flex">
+                    <div class="w-2 h-2 bg-forest rounded-full animate-pulse"></div>
+                </div>
+                <div class="md:text-left self-center order-2 md:order-2">
+                    <span class="text-forest text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-2 block">Fase 02</span>
+                    <h3 class="text-xl sm:text-2xl font-serif text-cream mb-3 sm:mb-4">ROOTING (Pengakaran)</h3>
+                    <p class="text-mineral text-xs sm:text-sm leading-relaxed">Memperdalam likuiditas, peluncuran fitur Staking V1, listing di CEX Tier 2, dan kemitraan strategis.</p>
+                </div>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="relative grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-12 group">
+                <div class="md:text-right self-center order-2 md:order-1">
+                    <span class="text-cream text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-2 block">Fase 03</span>
+                    <h3 class="text-xl sm:text-2xl font-serif text-cream mb-3 sm:mb-4">BLOOMING (Mekar)</h3>
+                    <p class="text-mineral text-xs sm:text-sm leading-relaxed">Peluncuran DAO Governance penuh, ekspansi ke rantai lain (Cross-chain bridge), dan ekosistem NFT "Vetiver Roots".</p>
+                </div>
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-soil border-2 border-mineral rounded-full z-20 flex items-center justify-center top-0 md:top-auto hidden md:flex">
+                    <div class="w-2 h-2 bg-mineral rounded-full"></div>
+                </div>
+                <div class="order-1 md:order-2 self-center">
+                     <!-- Placeholder for future image or content -->
+                     <div class="h-24 sm:h-32 w-full glass-ios26 rounded-xl flex items-center justify-center text-mineral/30 text-[10px] sm:text-xs uppercase tracking-widest">
+                        Coming Soon
+                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: FAQ (Accordion Glass) -->
+    <section class="py-16 sm:py-24 bg-soil relative overflow-hidden">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <h2 class="text-2xl sm:text-3xl font-serif text-center text-cream mb-8 sm:mb-12">PERTANYAAN UMUM</h2>
+            
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <details class="glass-ios26 rounded-xl group">
+                    <summary class="p-6 cursor-pointer list-none flex justify-between items-center text-cream font-medium">
+                        Apa yang membuat $VETI berbeda?
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gold group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <div class="px-6 pb-6 text-mineral text-sm leading-relaxed border-t border-white/5 pt-4">
+                        Tidak seperti koin meme yang hanya mengandalkan hype, $VETI dibangun di atas mekanisme "Anti-Erosion" dan "Deep Staking". Kami fokus pada stabilitas jangka panjang dan infrastruktur DeFi yang nyata.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 2 -->
+                <details class="glass-ios26 rounded-xl group">
+                    <summary class="p-6 cursor-pointer list-none flex justify-between items-center text-cream font-medium">
+                        Bagaimana cara membeli $VETI?
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gold group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <div class="px-6 pb-6 text-mineral text-sm leading-relaxed border-t border-white/5 pt-4">
+                        Saat ini $VETI tersedia di PancakeSwap dan Uniswap. Hubungkan dompet Anda (Metamask/TrustWallet), pastikan Anda memiliki BNB atau ETH untuk biaya gas, dan tukar ke alamat kontrak resmi kami.
+                    </div>
+                </details>
+                
+                <!-- FAQ Item 3 -->
+                <details class="glass-ios26 rounded-xl group">
+                    <summary class="p-6 cursor-pointer list-none flex justify-between items-center text-cream font-medium">
+                        Apakah $VETI sudah diaudit?
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gold group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <div class="px-6 pb-6 text-mineral text-sm leading-relaxed border-t border-white/5 pt-4">
+                        Ya, keamanan adalah prioritas utama kami. Smart contract $VETI telah diaudit oleh Certik dan TechRate dengan skor keamanan 98/100. Laporan lengkap tersedia di bagian dokumentasi.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Identity Section (Minimal) -->
+    <section class="py-16 sm:py-24 bg-soil relative overflow-hidden border-t border-white/5 overflow-x-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10">
+            <h3 class="text-[10px] sm:text-xs font-bold text-mineral mb-8 sm:mb-12 uppercase tracking-[0.3em]">Visual Identity</h3>
+            <div class="flex flex-wrap justify-center gap-6 sm:gap-8 md:gap-16">
+                <div class="group cursor-pointer">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#4E3B31] shadow-[0_5px_20px_rgba(78,59,49,0.5)] border border-white/10 mx-auto mb-3 sm:mb-4 group-hover:scale-110 transition-transform"></div>
+                    <span class="text-[9px] sm:text-[10px] text-mineral uppercase tracking-widest">Earth</span>
+                </div>
+                <div class="group cursor-pointer">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#2F7A52] shadow-[0_5px_20px_rgba(47,122,82,0.5)] border border-white/10 mx-auto mb-3 sm:mb-4 group-hover:scale-110 transition-transform"></div>
+                    <span class="text-[9px] sm:text-[10px] text-mineral uppercase tracking-widest">Forest</span>
+                </div>
+                <div class="group cursor-pointer">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#C5A059] shadow-[0_5px_20px_rgba(197,160,89,0.5)] border border-white/10 mx-auto mb-3 sm:mb-4 group-hover:scale-110 transition-transform"></div>
+                    <span class="text-[9px] sm:text-[10px] text-mineral uppercase tracking-widest">Gold</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0d100c] pt-12 sm:pt-20 pb-6 sm:pb-10 border-t border-forest/10 relative overflow-hidden overflow-x-hidden">
+        <div class="absolute inset-0 bg-roots-glow opacity-20 pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 sm:gap-12 mb-10 sm:mb-16">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4 sm:mb-6">
+                        <div class="w-10 h-10 rounded-full glass-ios26 p-0.5">
+                            <img src="logovetiver.png" alt="Logo" class="w-full h-full object-cover rounded-full" onerror="this.onerror=null; this.src='https://placehold.co/100x100/1A1F18/C5A059?text=V';">
+                        </div>
+                        <span class="text-xl sm:text-2xl font-serif text-cream">VETIVER</span>
+                    </div>
+                    <p class="text-mineral text-xs sm:text-sm leading-relaxed max-w-sm mb-4 sm:mb-6">
+                        Membangun fondasi yang tak terlihat namun esensial untuk masa depan keuangan terdesentralisasi. Kuat, stabil, dan mengakar dalam.
+                    </p>
+                    <div class="flex gap-3 sm:gap-4">
+                        <!-- DISCORD BUTTON (New) -->
+                        <a href="https://discord.gg/bQ6pmGtYhD" target="_blank" rel="noopener noreferrer" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full glass-ios26 flex items-center justify-center text-gold hover:bg-gold hover:text-soil transition-all">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 sm:w-5 sm:h-5">
+                                <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.5328-9.7135-3.5686-13.638a.0766.0766 0 00-.032-.0277zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.419-2.1569 2.419zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.419-2.1568 2.419z"/>
+                            </svg>
+                        </a>
+                        <a href="https://t.me/vetivercoin" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full glass-ios26 flex items-center justify-center text-gold hover:bg-gold hover:text-soil transition-all">
+                            <i data-lucide="send" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full glass-ios26 flex items-center justify-center text-gold hover:bg-gold hover:text-soil transition-all">
+                            <i data-lucide="github" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-cream font-bold mb-4 sm:mb-6 uppercase tracking-widest text-[10px] sm:text-xs">Ekosistem</h4>
+                    <ul class="space-y-3 sm:space-y-4 text-xs sm:text-sm text-mineral">
+                        <li><a href="#" class="hover:text-gold transition-colors">Staking</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Governance</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Soil Treasury</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Audit Report</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-cream font-bold mb-4 sm:mb-6 uppercase tracking-widest text-[10px] sm:text-xs">Legal</h4>
+                    <ul class="space-y-3 sm:space-y-4 text-xs sm:text-sm text-mineral">
+                        <li><a href="#" class="hover:text-gold transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-6 sm:pt-8 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4 text-center md:text-left">
+                <p class="text-[#4E3B31] text-[10px] sm:text-xs">© 2024 Vetiver Foundation. All rights reserved.</p>
+                <div class="text-[#4E3B31] text-[10px] sm:text-xs font-mono">
+                    Smart Contract: <span class="hover:text-gold cursor-pointer transition-colors break-all">0x1234...abcd</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        const navbarGlassBg = document.getElementById('navbar-glass-bg');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbarGlassBg.classList.remove('opacity-0');
+                navbarGlassBg.classList.add('opacity-100');
+            } else {
+                navbarGlassBg.classList.add('opacity-0');
+                navbarGlassBg.classList.remove('opacity-100');
+            }
+        });
+
+        // Mobile Menu
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // PDF Modal
+        const whitepaperBtn = document.getElementById('whitepaper-btn');
+        const pdfModal = document.getElementById('pdf-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const pdfIframe = document.getElementById('pdf-iframe');
+
+        whitepaperBtn.addEventListener('click', () => {
+            pdfIframe.src = 'vetiver.pdf';
+            pdfModal.classList.add('active');
+            document.body.style.overflowY = 'hidden'; // prevent vertical scroll only
+            // Re-initialize icons after modal opens
+            setTimeout(() => lucide.createIcons(), 100);
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            pdfModal.classList.remove('active');
+            document.body.style.overflowY = '';
+            setTimeout(() => {
+                pdfIframe.src = '';
+            }, 300);
+        });
+
+        // Close modal when clicking outside
+        pdfModal.addEventListener('click', (e) => {
+            if (e.target === pdfModal) {
+                closeModalBtn.click();
+            }
+        });
+
+        // Close modal with ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && pdfModal.classList.contains('active')) {
+                closeModalBtn.click();
+            }
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Apply fade-in-up animation to main elements
+        document.querySelectorAll('.glass-ios26, .group, h2, h3').forEach((el) => {
+            if (!el.classList.contains('animate-float') && !el.classList.contains('glow-orb')) {
+                el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700', 'ease-out');
+                observer.observe(el);
+            }
+        });
+    </script>
+</body>
+</html>

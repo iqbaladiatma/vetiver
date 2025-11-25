@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DECABLUE SOCIETY</title>
+  <link rel="icon" type="image/png" href="decablue.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dbBlue: '#0073FF',
+            dbBlueDark: '#005ed1'
+          },
+          fontFamily: { serif: ['Cinzel','serif'], sans: ['Inter','sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { background:#ffffff; color:#0b1726; }
+    .db-glass{background:rgba(0,115,255,0.06); border:1px solid rgba(0,115,255,0.15); backdrop-filter: blur(16px); box-shadow: 0 8px 30px rgba(0,115,255,0.08)}
+    .db-btn{background:#0073FF0D; border:1px solid rgba(0,115,255,.25); color:#0073FF; transition: .2s}
+    .db-btn:hover{background:#0073FF; color:#fff; border-color:#0073FF}
+    a { text-decoration: none }
+
+    /* Logo static (tanpa animasi) */
+    .logo-mark .left, .logo-mark .right { transform: none !important; animation: none !important; }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur border-b border-black/5">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="decablue.png" alt="Decablue" class="h-8" onerror="this.onerror=null; this.src='https://placehold.co/32x32/ffffff/0073FF?text=DB';" />
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-[12px] font-semibold tracking-widest uppercase">
+        <a href="index.html#tokens" class="text-[#0b1726] hover:text-dbBlue">Tokens</a>
+        <a href="#profil" class="text-[#0b1726] hover:text-dbBlue">Profil</a>
+        <a href="#misi" class="text-[#0b1726] hover:text-dbBlue">Misi</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="db-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest">Kembali ke Vetiver</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section>
+    <div class="max-w-7xl mx-auto px-6 py-14 md:py-24 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+      <div>
+        <img src="decabluesociety.png" alt="DECABLUE SOCIETY" class="h-12 md:h-16" onerror="this.onerror=null; this.src='https://placehold.co/520x64/ffffff/0073FF?text=DECABLUE+SOCIETY';" />
+        <p class="mt-4 text-slate-600 text-base md:text-lg">Komunitas builder yang berfokus pada riset, produk, dan ekosistem seputar teknologi terdesentralisasi. Kami percaya pada transparansi, dampak nyata, dan kolaborasi lintas disiplin.</p>
+        <div class="mt-6 flex gap-3">
+          <a href="#profil" class="db-btn px-5 py-3 rounded-full text-xs font-bold uppercase tracking-widest">Kenal Tim</a>
+          <a href="index.html#tokens" class="db-btn px-5 py-3 rounded-full text-xs font-bold uppercase tracking-widest">Lihat Tokens</a>
+        </div>
+      </div>
+      <div class="flex justify-center md:justify-end">
+        <div class="rounded-2xl p-0">
+          <svg class="w-64 h-64 md:w-72 md:h-72 logo-mark" viewBox="0 0 2000 2000" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Decablue Mark">
+            <path class="left" d="M1595.14 456.162L627.391 1177.81L436.883 1027.74L662.771 985.6L216 837.227L517.8 1617.83L1595.14 456.162Z" fill="url(#paint0_linear_15_30)"/>
+            <path class="right" d="M1784 382L900.518 1336.29H1741.86L1532.01 908.425L1544.6 1211.49L1387.77 1074.93L1784 382Z" fill="url(#paint1_linear_15_30)"/>
+            <defs>
+              <linearGradient id="paint0_linear_15_30" x1="681.044" y1="414.659" x2="1573.37" y2="1751.81" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0073FF"/>
+                <stop offset="1" stop-color="#004599"/>
+              </linearGradient>
+              <linearGradient id="paint1_linear_15_30" x1="681.044" y1="414.659" x2="1573.37" y2="1751.81" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0073FF"/>
+                <stop offset="1" stop-color="#004599"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFIL TIM -->
+  <section id="profil" class="py-12 md:py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-serif text-[#0b1726] mb-8">Siapa Kami</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Member 1 -->
+        <div class="db-glass rounded-2xl p-6">
+          <img src="/iqbal.png" alt="Iqbal" class="w-24 h-24 rounded-full object-cover border border-black/10" onerror="this.onerror=null; this.src='https://placehold.co/96x96/ffffff/0073FF?text=1';" />
+          <h3 class="mt-4 font-semibold">Iqbal Muhammad Adiatma</h3>
+          <p class="text-slate-600 text-sm">Founder</p>
+          <p class="mt-3 text-sm text-slate-600">Product strategist & research. Mendorong arah dan nilai jangka panjang ekosistem.</p>
+          <div class="mt-4 flex gap-2">
+            <a href="#" class="db-btn w-9 h-9 rounded-full flex items-center justify-center" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+            <a href="#" class="db-btn w-9 h-9 rounded-full flex items-center justify-center" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+            <a href="#" class="db-btn w-9 h-9 rounded-full flex items-center justify-center" aria-label="GitHub"><i data-lucide="github" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+        <!-- Member 2 -->
+        <div class="db-glass rounded-2xl p-6">
+          <img src="/rakhan.png" alt="Rakhan" class="w-24 h-24 rounded-full object-cover border border-black/10" onerror="this.onerror=null; this.src='https://placehold.co/96x96/ffffff/0073FF?text=2';" />
+          <h3 class="mt-4 font-semibold">Rakhn.</h3>
+          <p class="text-slate-600 text-sm">Co-Founder</p>
+          <p class="mt-3 text-sm text-slate-600">Design system & engineering. Menjaga konsistensi pengalaman dan kualitas kode.</p>
+          <div class="mt-4 flex gap-2">
+            <a href="#" class="db-btn w-9 h-9 rounded-full flex items-center justify-center" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+            <a href="#" class="db-btn w-9 h-9 rounded-full flex items-center justify-center" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+            <a href="#" class="db-btn w-9 h-9 rounded-full flex items-center justify-center" aria-label="GitHub"><i data-lucide="github" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+        <!-- Member 3 -->
+        <div class="db-glass rounded-2xl p-6">
+          <img src="/affan.jpg" alt="Member 3" class="w-24 h-24 rounded-full object-cover border border-black/10" onerror="this.onerror=null; this.src='https://placehold.co/96x96/ffffff/0073FF?text=3';" />
+          <h3 class="mt-4 font-semibold">Nagara</h3>
+          <p class="text-slate-600 text-sm">Co-Founder</p>
+          <p class="mt-3 text-sm text-slate-600">Dev Ops</p>
+          <div class="mt-4 flex gap-2">
+            <a href="#" class="db-btn w-9 h-9 rounded-full flex items-center justify-center" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+            <a href="#" class="db-btn w-9 h-9 rounded-full flex items-center justify-center" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+            <a href="#" class="db-btn w-9 h-9 rounded-full flex items-center justify-center" aria-label="GitHub"><i data-lucide="github" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+        <!-- Member 4 -->
+        <div class="db-glass rounded-2xl p-6">
+          <img src="zaki.jpg" alt="Member 4" class="w-24 h-24 rounded-full object-cover border border-black/10" onerror="this.onerror=null; this.src='https://placehold.co/96x96/ffffff/0073FF?text=4';" />
+          <h3 class="mt-4 font-semibold">Jexki</h3>
+          <p class="text-slate-600 text-sm">Management</p>
+          <p class="mt-3 text-sm text-slate-600">Membantu mengelola seluruh media sosial dan memanajemen data dan yang lainnya</p>
+          <div class="mt-4 flex gap-2">
+            <a href="#" class="db-btn w-9 h-9 rounded-full flex items-center justify-center" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+            <a href="#" class="db-btn w-9 h-9 rounded-full flex items-center justify-center" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+            <a href="#" class="db-btn w-9 h-9 rounded-full flex items-center justify-center" aria-label="GitHub"><i data-lucide="github" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Misi -->
+  <section id="misi" class="py-12 md:py-20 bg-[#f5f9ff]">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-serif text-[#0b1726] mb-6">Misi</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="db-glass rounded-2xl p-6 bg-white">
+          <h3 class="font-semibold text-dbBlue">Transparansi</h3>
+          <p class="text-slate-600 text-sm mt-2">Kami membangun secara terbuka, merilis update rutin, dan mengundang audit komunitas.</p>
+        </div>
+        <div class="db-glass rounded-2xl p-6 bg-white">
+          <h3 class="font-semibold text-dbBlue">Utilitas Nyata</h3>
+          <p class="text-slate-600 text-sm mt-2">Produk yang memberikan nilai langsung bagi pengguna dan ekosistem.</p>
+        </div>
+        <div class="db-glass rounded-2xl p-6 bg-white">
+          <h3 class="font-semibold text-dbBlue">Kolaborasi</h3>
+          <p class="text-slate-600 text-sm mt-2">Bermitra lintas komunitas untuk mempercepat adopsi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-10 text-center text-slate-500 text-xs">© 2024 Decablue Society</footer>
+  <script>lucide.createIcons()</script>
+</body>
+</html>

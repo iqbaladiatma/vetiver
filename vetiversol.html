@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VetiverSol - Token di Jaringan Solana</title>
+  <link rel="icon" type="image/png" href="logovetiversol.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            soil: '#1A1F18', earth: '#4E3B31', forest: '#2F7A52', gold: '#C5A059', cream: '#F2F5F0', mineral: '#8F9E93'
+          },
+          fontFamily: { serif: ['Cinzel','serif'], sans: ['Inter','sans-serif'] },
+          animation: { shimmer: 'shimmer 8s linear infinite' },
+          keyframes: { shimmer: { '0%': {backgroundPosition:'-200% 0'}, '100%': {backgroundPosition:'200% 0'} } }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { background-color:#1A1F18; color:#F2F5F0; }
+    .glass-ios26{background:rgba(255,255,255,.02);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 40px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.05),inset 0 1px 20px rgba(255,255,255,.02);position:relative;overflow:hidden}
+    .glass-button{background:rgba(255,255,255,.02);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 40px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.05),inset 0 1px 20px rgba(255,255,255,.02);transition:all .4s cubic-bezier(.4,0,.2,1)}
+    .glass-button:hover{background:rgba(255,255,255,.06);border-color:rgba(197,160,89,.4)}
+  </style>
+  </head>
+<body class="antialiased relative">
+  <nav class="w-full py-4">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full glass-ios26 p-0.5">
+          <img src="logovetiversol.png" alt="VetiverSol" class="w-full h-full object-contain rounded-full" onerror="this.onerror=null; this.src='https://placehold.co/100x100/1A1F18/C5A059?text=VS';">
+        </div>
+        <span class="font-serif text-xl">VetiverSol</span>
+      </a>
+      <a href="index.html#tokens" class="glass-button px-4 py-2 rounded-full text-gold text-xs font-bold tracking-widest uppercase">Kembali</a>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-6 py-8 sm:py-16">
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5 flex items-center justify-center">
+        <div class="glass-ios26 w-64 h-64 rounded-3xl flex items-center justify-center">
+          <img src="logovetiversol.png" alt="VetiverSol" class="w-44 h-44 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/256x256/1A1F18/C5A059?text=VS';">
+        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <h1 class="text-4xl sm:text-5xl font-serif text-cream mb-4">VetiverSol</h1>
+        <p class="text-mineral text-base sm:text-lg mb-6">Token utilitas berbasis Solana yang dioptimalkan untuk throughput tinggi dan biaya transaksi yang sangat rendah. VetiverSol membawa filosofi "Silent Anchor" ke ekosistem Solana melalui integrasi DeFi, likuiditas lintas-rantai, dan program staking ringan.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#" class="glass-button px-5 py-3 rounded-full text-gold text-xs font-bold uppercase tracking-widest">Beli VS</a>
+          <a href="index.html#whitepaper" class="glass-button px-5 py-3 rounded-full text-cream text-xs font-bold uppercase tracking-widest">Whitepaper</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="glass-ios26 p-6 rounded-2xl">
+        <h3 class="font-serif text-cream text-xl mb-2">Kecepatan</h3>
+        <p class="text-mineral text-sm">Memanfaatkan performa Solana untuk transaksi cepat sub-detik.</p>
+      </div>
+      <div class="glass-ios26 p-6 rounded-2xl">
+        <h3 class="font-serif text-cream text-xl mb-2">Biaya Rendah</h3>
+        <p class="text-mineral text-sm">Biaya gas yang sangat murah, cocok untuk micro-payment dan DeFi.</p>
+      </div>
+      <div class="glass-ios26 p-6 rounded-2xl">
+        <h3 class="font-serif text-cream text-xl mb-2">Integrasi DeFi</h3>
+        <p class="text-mineral text-sm">Mudah diintegrasikan ke AMM, lending market, dan yield tools.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-8 text-center text-mineral text-xs">© 2024 Vetiver Foundation</footer>
+
+  <script>lucide.createIcons()</script>
+</body>
+</html>
